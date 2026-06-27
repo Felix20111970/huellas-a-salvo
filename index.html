@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Huellas a Salvo - Reporte de Animales</title>
+    <!-- Cargamos el archivo de diseño que crearemos en el paso 2 -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Cargamos el mapa interactivo gratuito (Leaflet) -->
+    <link rel="stylesheet" href="https://unpkg.com" />
+</head>
+<body>
+
+    <!-- Menú superior -->
+    <header class="main-header">
+        <div class="logo">🐾 Huellas a Salvo</div>
+        <nav class="main-nav">
+            <a href="#buscar">Buscar Mascotas</a>
+            <a href="#reportar" class="btn-nav">Reportar un Caso</a>
+        </nav>
+    </header>
+
+    <!-- Presentación principal -->
+    <section class="hero">
+        <h1>Ayúdalos a volver a casa o encontrar un hogar</h1>
+        <p>Reporta animales perdidos, avistamientos de callejeritos o ayuda a darles una segunda oportunidad.</p>
+    </section>
+
+    <!-- Buscador y Filtros -->
+    <section id="buscar" class="search-container">
+        <h2>Mascotas Registradas</h2>
+        <p class="search-subtitle">Usa los filtros para encontrar casos específicos en tiempo real:</p>
+        <div class="filters">
+            <select id="filtro-tipo">
+                <option value="todos">Todos los animales</option>
+                <option value="perro">Solo Perros</option>
+                <option value="gato">Solo Gatos</option>
+            </select>
+            <select id="filtro-estado">
+                <option value="todos">Cualquier estado</option>
+                <option value="perdido">Perdidos (Su familia los busca)</option>
+                <option value="avistado">Callejeros / Avistados en la calle</option>
+                <option value="adopcion">En adopción (Buscan hogar)</option>
+            </select>
+            <input type="text" id="filtro-texto" placeholder="Buscar por palabra clave o descripción...">
+            <button id="btn-limpiar-filtros" class="btn-search-clear">Limpiar Filtros</button>
+        </div>
+    </section>
+
+    <!-- Sección donde aparecen las tarjetas de los animales -->
+    <section class="grid-container" id="casos-container">
+        <!-- JavaScript pintará automáticamente los animales aquí -->
+    </section>
+
+    <!-- Formulario para agregar un nuevo reporte -->
+    <section id="reportar" class="form-container">
+        <h2>¿Viste o perdiste a un animalito? Repórtalo aquí</h2>
+        <form id="report-form" class="report-form">
+            
+            <label for="form-nombre">Nombre de la mascota o etiqueta temporal *</label>
+            <input type="text" id="form-nombre" placeholder="Ej: 'Toby' o 'Gatito abandonado con collar'" required>
+
+            <label for="form-estado">Estado del caso *</label>
+            <select id="form-estado" required>
+                <option value="">Selecciona una opción</option>
+                <option value="perdido">Lo perdí (Busco a mi mascota)</option>
+                <option value="avistado">Lo vi en la calle (Está perdido o es callejerito)</option>
+                <option value="adopcion">Busca un hogar (Está en adopción)</option>
+            </select>
+
+            <label for="form-tipo">¿Qué animalito es? *</label>
+            <select id="form-tipo" required>
+                <option value="perro">Perro</option>
+                <option value="gato">Gato</option>
+            </select>
+
+            <label for="form-desc">Descripción detallada *</label>
+            <textarea id="form-desc" rows="3" placeholder="Ej: Es de tamaño mediano, color negro, tiene una mancha blanca en el pecho, es muy amigable..." required></textarea>
+
+            <label for="form-fecha">Fecha del suceso *</label>
+            <input type="date" id="form-fecha" required>
+
+            <label for="form-hora">Hora aproximada *</label>
+            <input type="time" id="form-hora" required>
+
+            <!-- Sección del mapa interactivo -->
+            <label>Ubicación exacta del animalito (Usa el mapa o el botón) *</label>
+            <div class="geo-controls">
+                <button type="button" class="btn-geo" id="btn-obtener-ubicacion">📍 Usar mi ubicación GPS actual</button>
+                <span id="geo-status">Haz clic directo en cualquier calle del mapa para mover el pin rojo.</span>
+            </div>
+            
+            <!-- Aquí se dibuja el mapa en pantalla -->
+            <div id="map"></div>
+
+            <!-- Datos técnicos que el código usa en secreto para guardar el mapa -->
+            <input type="hidden" id="form-lat">
+            <input type="hidden" id="form-lng">
+
+            <label for="form-foto">Foto del animalito (Enlace de internet) *</label>
+            <p class="input-help">Como es una prueba inicial, dejamos una foto genérica por defecto. Puedes cambiarla pegando un enlace de imagen de internet.</p>
+            <input type="text" id="form-foto" value="https://unsplash.com" required>
+
+            <button type="submit" class="btn-submit">Publicar Reporte en la Web</button>
+        </form>
+    </section>
+
+    <!-- Pie de página -->
+    <footer class="main-footer">
+        <p>&copy; 2026 Huellas a Salvo. Creado con el fin de proteger y salvar vidas de nuestros amigos de cuatro patas.</p>
+    </footer>
+
+    <!-- Cargamos los motores del mapa y nuestra lógica interna -->
+    <script src="https://unpkg.com"></script>
+    <script src="app.js"></script>
+</body>
+</html>
